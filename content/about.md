@@ -6,9 +6,7 @@ menu        = "main"
 
 Hey, thanks for stopping by. I am Przemek, and this is where I keep my engineering notes, mostly on performance, the command line, and how the web actually moves bytes.
 
-I work as a cloud engineer and architect. When I spot something broken, at work or at home, I find it hard to leave it alone until I have fixed it. Most posts here start that way, with a problem I ran into and kept digging at until I understood it.
-
-The subtitle is <i lang="ar-Latn">al-jabr</i> (<span lang="ar" dir="rtl">الجبر</span>), the Arabic word that gave us "algebra". It means the reunion of broken parts.
+I work as a cloud engineer and architect. At work or at home, I find it hard to walk away from something broken until I understand it and can put it back together. Most posts here are notes from one of those repairs, which is also where the subtitle comes from. <i lang="ar-Latn">al-jabr</i> (<span lang="ar" dir="rtl">الجبر</span>) is the Arabic word that gave us "algebra", and it means the reunion of broken parts.
 
 Outside of work I spend a lot of time on home automation and on making my computer fit the way I work. Most of the tools below came out of that.
 
