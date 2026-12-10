@@ -81,24 +81,55 @@
 /* site header block inside sidebar */
 .site-header {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--space-1);
 }
 .site-name {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
   font-family: var(--mono-stack);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
   color: var(--ink);
   border-bottom: none;
   letter-spacing: -0.01em;
 }
 .site-name:hover { color: var(--accent); }
+.site-name::before {
+  content: "$ ";
+  content: "$ " / "";
+  color: var(--accent);
+  white-space: pre;
+  flex: none;
+}
+.site-name::after {
+  content: "";
+  content: "" / "";
+  display: inline-block;
+  align-self: center;
+  width: 0.55em;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 0.1em;
+  flex: none;
+}
+.site-name__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
 .site-subtitle {
-  font-family: var(--mono-stack);
-  font-size: 0.82rem;
+  font-family: var(--sans-stack);
+  font-size: 0.85rem;
   color: var(--ink-3);
   font-weight: 400;
 }
+
+/* Keep the full focus ring inside the scrolling sidebar column. */
+.sidebar-col a:focus-visible,
+.sidebar-col summary:focus-visible { outline-offset: -2px; }
 
 /* menu */
 .menu ul {
@@ -107,26 +138,18 @@
   gap: var(--space-1);
 }
 .menu a {
-  font-family: var(--mono-stack);
+  display: block;
+  font-family: var(--sans-stack);
   font-size: 0.95rem;
-  text-transform: lowercase;
-  color: var(--ink-2);
+  color: var(--accent);
   border-bottom: none;
+  padding-left: var(--space-1);
 }
-/* The accent ./ is the idle-state tap affordance: menu links carry no
-   underline and hover states do not exist on touch screens. */
-.menu a::before {
-  content: "./";
-  color: var(--accent);
-}
-.menu a:hover { color: var(--accent); }
+.menu a:hover { color: var(--accent-2); }
 .menu li.current a {
-  color: var(--accent);
-  font-weight: 700;
-}
-.menu li.current a::before {
-  content: "❯ ";
-  color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .menu-social {
@@ -135,7 +158,7 @@
   gap: var(--space-2);
 }
 .menu-social a {
-  color: var(--ink-2);
+  color: var(--ink-3);
   border-bottom: none;
   font-family: var(--mono-stack);
   font-size: 0.85rem;

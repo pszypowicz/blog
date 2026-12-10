@@ -6,16 +6,16 @@
  */
 
 :root {
-  /* ── palette: warm paper, deep ink, ember accent ───────────── */
-  --paper:     #F6F1E6;
-  --paper-2:   #EEE7D5;        /* slightly darker for rules / code bg */
-  --ink:       #1B1A18;
-  --ink-2:     #433F38;
-  --ink-3:     #76706A;
-  --accent:    #B44212;        /* ember */
-  --accent-2:  #8B2F0A;        /* pressed / visited */
-  --rule:      #C9BFA6;        /* hairline dividers */
-  --selection: rgba(180, 66, 18, 0.22);
+  /* ── palette: neutral paper, one green accent ──────────────── */
+  --paper:     #FBFBFA;
+  --paper-2:   #F1F2F0;        /* slightly darker for rules / code bg */
+  --ink:       #15171A;
+  --ink-2:     #3D4148;
+  --ink-3:     #646A73;
+  --accent:    #147844;
+  --accent-2:  #0F5F35;        /* pressed / visited */
+  --rule:      #E2E4E1;        /* hairline dividers */
+  --selection: rgba(20, 120, 68, 0.18);
 
   /* ── typography ─────────────────────────────────────────────── */
   --mono-stack: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -43,14 +43,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper:     #12110F;
-    --paper-2:   #1C1B18;
-    --ink:       #E8E3D5;
-    --ink-2:     #B3ACA0;
-    --ink-3:     #7C766C;
-    --accent:    #D97757;
-    --accent-2:  #F59A7E;
-    --rule:      #2E2B26;
-    --selection: rgba(217, 119, 87, 0.28);
+    --paper:     #0F1112;
+    --paper-2:   #181B1D;
+    --ink:       #E7E9EA;
+    --ink-2:     #B0B6BB;
+    --ink-3:     #868D94;
+    --accent:    #5FD08E;
+    --accent-2:  #8FE0AE;
+    --rule:      #262A2D;
+    --selection: rgba(95, 208, 142, 0.25);
   }
 }

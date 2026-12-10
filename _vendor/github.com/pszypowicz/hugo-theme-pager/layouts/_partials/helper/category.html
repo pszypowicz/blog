@@ -1,0 +1,8 @@
+{{- /* Separator and link for the first category of a page. Takes a dict with
+       "page" and "block" (the BEM block, post or post-card). Renders nothing
+       when the taxonomy is disabled or the page has no category. */ -}}
+{{- $block := .block -}}
+{{- with index (.page.GetTerms "categories") 0 -}}
+<span class="{{ $block }}__sep" aria-hidden="true">·</span>
+<a class="{{ $block }}__cat" href="{{ .RelPermalink }}">{{ .Data.Term }}</a>
+{{- end -}}

@@ -1,0 +1,26 @@
+/*
+ * Footer - one quiet monospace line.
+ */
+
+.site-footer {
+  font-family: var(--mono-stack);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  padding: var(--space-3) var(--page-pad);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6ch;
+  align-items: center;
+  max-width: calc(var(--col-aside) + var(--gutter) + var(--col-main) + 2 * var(--page-pad));
+  margin: var(--space-5) auto 0;
+}
+.site-footer__sep { color: var(--rule); }
+.site-footer a {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
+.site-footer a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}

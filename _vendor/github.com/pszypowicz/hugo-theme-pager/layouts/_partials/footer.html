@@ -1,55 +1,32 @@
-{{- /*
-    Modeline footer - rendered like a vim status bar. Zero bytes of
-    decoration; the content itself is the design.
-*/ -}}
-{{- $readTime := "" -}}
-{{- $words := "" -}}
-{{- $mode := "NORMAL" -}}
-{{- if .IsPage -}}
-  {{- $mode = "POST" -}}
-  {{- $words = printf "%d words" .WordCount -}}
-  {{- $readTime = printf "%d min" .ReadingTime -}}
-{{- else if .IsHome -}}
-  {{- $mode = "HOME" -}}
-{{- else if eq .Kind "term" -}}
-  {{- $mode = upper .Data.Singular -}}
-{{- else if in (slice "section" "taxonomy") .Kind -}}
-  {{- $mode = upper .Title -}}
-{{- else -}}
-  {{- $mode = upper .Kind -}}
-{{- end -}}
+{{- /* One quiet line: rss, source, top, and an optional credit. */ -}}
 {{- $credit := true -}}
 {{- with .Site.Params.footer -}}
   {{- if eq .credit false -}}
     {{- $credit = false -}}
   {{- end -}}
 {{- end -}}
-<footer class="modeline">
-  <span class="modeline__mode">-- {{ $mode }} --</span>
-  <span class="modeline__sep">·</span>
-  <span class="modeline__host"><a href="{{ .Site.Home.RelPermalink }}">{{ replaceRE `^https?://` "" .Site.BaseURL | strings.TrimSuffix "/" }}</a></span>
-  {{- if .IsPage }}
-  <span class="modeline__sep">·</span>
-  <span class="modeline__date">{{ .Date.Format "2006-01-02" }}</span>
-  <span class="modeline__sep">·</span>
-  <span class="modeline__words">{{ $words }}</span>
-  <span class="modeline__sep">·</span>
-  <span class="modeline__read">{{ $readTime }}</span>
+{{- $sha := or (os.Getenv "CF_PAGES_COMMIT_SHA") (os.Getenv "COMMIT_SHA") -}}
+{{- $short := "" -}}
+{{- if $sha -}}
+  {{- $short = substr $sha 0 7 -}}
+{{- end -}}
+{{- $items := slice -}}
+{{- with .Site.Home.OutputFormats.Get "rss" -}}
+  {{- $items = $items | append (printf `<a href="%s">rss</a>` .RelPermalink | safeHTML) -}}
+{{- end -}}
+{{- with and $sha $.Site.Params.repoURL -}}
+  {{- $items = $items | append (printf `<a href="%s/tree/%s" title="browse files at %s">source</a>` . $sha $short | safeHTML) -}}
+{{- end -}}
+{{- $items = $items | append (`<a href="#">top</a>` | safeHTML) -}}
+{{- if $credit -}}
+  {{- $items = $items | append (`<span>built with Hugo · theme <a href="https://github.com/pszypowicz/hugo-theme-pager">pager</a></span>` | safeHTML) -}}
+{{- end -}}
+{{- $sep := `<span class="site-footer__sep" aria-hidden="true">·</span>` | safeHTML -}}
+<footer class="site-footer"{{ with $short }} data-build-sha="{{ . }}"{{ end }}>
+  {{- range $i, $item := $items }}
+  {{- if $i }}
+  {{ $sep }}
   {{- end }}
-  {{- if $credit }}
-  <span class="modeline__sep">·</span>
-  <span class="modeline__build">built with Hugo · theme <a href="https://github.com/pszypowicz/hugo-theme-pager">pager</a></span>
-  {{- end }}
-  {{- with or (os.Getenv "CF_PAGES_COMMIT_SHA") (os.Getenv "COMMIT_SHA") }}
-  {{- $sha := . -}}
-  {{- $short := substr $sha 0 7 -}}
-  <span class="modeline__sep">·</span>
-  <span class="modeline__sha">
-    {{- with $.Site.Params.repoURL -}}
-      <a href="{{ . }}/tree/{{ $sha }}" title="browse files at {{ $short }}">{{ $short }}</a>
-    {{- else -}}
-      <span title="site commit">{{ $short }}</span>
-    {{- end -}}
-  </span>
+  {{ $item }}
   {{- end }}
 </footer>

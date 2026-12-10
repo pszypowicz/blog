@@ -1,6 +1,6 @@
 /*
- * Code block color - deferred tier. No card, no shadow: a thin accent
- * gutter bar and a subtle tinted background. Geometry lives in
+ * Code block color - deferred tier. No card, no shadow, no accent bar:
+ * just a subtle tinted background. Geometry lives in
  * _code-layout.css on the critical path; nothing here may move
  * layout.
  */

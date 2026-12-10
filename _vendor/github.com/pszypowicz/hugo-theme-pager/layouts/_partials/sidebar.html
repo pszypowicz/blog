@@ -1,6 +1,6 @@
 <aside class="sidebar">
   <header class="site-header">
-    <a class="site-name" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+    <a class="site-name" href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}"><span class="site-name__text">{{ .Site.Title }}</span></a>
     {{- with .Site.Params.sidebar.subtitle }}
     <p class="site-subtitle">{{ . }}</p>
     {{- end }}

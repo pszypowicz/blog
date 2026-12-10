@@ -1,19 +1,17 @@
 {{ define "main" }}
 <article class="post">
   <header class="post__header">
-    {{- with .Params.categories }}
-    <p class="post__category"><a href="{{ printf "/categories/%s/" (index . 0 | urlize) | relURL }}">{{ index . 0 }}</a></p>
-    {{- end }}
     <h1 class="post__title">{{ .Title }}</h1>
     {{- with .Description }}
     <p class="post__summary">{{ . }}</p>
     {{- end }}
     <p class="post__meta">
       <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006-01-02" }}</time>
-      <span class="post__sep">·</span>
+      <span class="post__sep" aria-hidden="true">·</span>
       <span>{{ .ReadingTime }} min read</span>
+      {{- partial "helper/category.html" (dict "page" . "block" "post") }}
       {{- if .Params.ai_assisted }}
-      <span class="post__sep">·</span>
+      <span class="post__sep" aria-hidden="true">·</span>
       <span class="post__ai"{{ with .Site.Params.aiAssistedNote }} title="{{ . }}"{{ end }}>ai-assisted</span>
       {{- end }}
     </p>

@@ -12,3 +12,5 @@ github.com/pszypowicz/hugo-theme-pager v0.2.5 h1:yTe8p9OnRry21fXayEwnlmETDCEfqug
 github.com/pszypowicz/hugo-theme-pager v0.2.5/go.mod h1:O4sYQGWzwchRZH2hE03Z0SECWo3svrSbHjiQCuC78TM=
 github.com/pszypowicz/hugo-theme-pager v0.3.0 h1:WC5nKuJZNe0xZGjyXGuer0Gnrx4xtI9R3K0EKZo8kfA=
 github.com/pszypowicz/hugo-theme-pager v0.3.0/go.mod h1:O4sYQGWzwchRZH2hE03Z0SECWo3svrSbHjiQCuC78TM=
+github.com/pszypowicz/hugo-theme-pager v0.4.0 h1:t54CmmLhN5ck6HRooItTpI9wVjcQMXBTIdvpMvgeWWg=
+github.com/pszypowicz/hugo-theme-pager v0.4.0/go.mod h1:O4sYQGWzwchRZH2hE03Z0SECWo3svrSbHjiQCuC78TM=
