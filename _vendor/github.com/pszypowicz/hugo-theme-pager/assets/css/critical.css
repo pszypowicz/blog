@@ -3,7 +3,7 @@
  * first-flight budget.
  *
  * Everything above-the-fold: tokens, reset, typography, layout,
- * sidebar, article cards, post header, modeline skeleton, and code
+ * sidebar, article cards, post header, footer, and code
  * block geometry (so the deferred swap can recolor but never reflow).
  *
  * Below-fold concerns (code block color, chroma highlight, print)
@@ -16,5 +16,5 @@
 @import "./_layout.css";
 @import "./_widgets.css";
 @import "./_article.css";
-@import "./_modeline.css";
+@import "./_footer.css";
 @import "./_code-layout.css";

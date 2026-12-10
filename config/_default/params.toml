@@ -1,22 +1,16 @@
 mainSections       = ["post"]
-description        = "Hitchhiking through raw bits"
+description        = "al-jabr: the reunion of broken parts"
 repoURL            = "https://github.com/pszypowicz/blog"
 aiAssistedNote     = "Drafted with AI from my notes, edited before publishing"
 
 [sidebar]
-    subtitle = "Hitchhiking through raw bits"
+    subtitle = "al-jabr: the reunion of broken parts"
 
 [widgets]
     homepage = [
-        { type = "about" },
         { type = "categories", position = "bot" },
         { type = "tags", position = "bot" },
     ]
     page = [
-        { type = "about" },
         { type = "toc" },
     ]
-
-    [widgets.about]
-        title       = "whoami"
-        description = "Engineering notes from Przemek. Focused on performance, the command line, and how the web actually moves bytes."

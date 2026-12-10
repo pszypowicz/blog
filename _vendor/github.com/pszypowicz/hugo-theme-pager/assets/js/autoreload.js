@@ -2,9 +2,10 @@
 
 /**
  * Dev-only auto-reload. Polls the current URL at a 5 s interval, parses
- * the modeline SHA out of the response, and reloads the page only when
- * the remote SHA differs from the local one. State is persisted in
- * localStorage so the toggle survives reloads. Only loaded by
+ * the build SHA (data-build-sha on the footer) out of the response, and
+ * reloads the page only when the remote SHA differs from the local one.
+ * State is persisted in localStorage so the toggle survives reloads.
+ * Only loaded by
  * `themes/pager/layouts/_partials/debug.html` when `hugo.IsServer` or
  * on a CF Pages preview branch.
  */
@@ -18,11 +19,10 @@
   );
   if (!button) return;
 
-  const localShaEl = document.querySelector(".modeline__sha");
-  const localSha = (localShaEl ? localShaEl.textContent || "" : "").replace(
-    /\s+/g,
-    "",
-  );
+  const localSha =
+    /** @type {HTMLElement | null} */ (
+      document.querySelector("[data-build-sha]")
+    )?.dataset.buildSha || "";
 
   let on = localStorage.getItem(STORAGE_KEY) === "1";
   /** @type {ReturnType<typeof setInterval> | null} */
@@ -41,10 +41,9 @@
       .then((html) => {
         const doc = new DOMParser().parseFromString(html, "text/html");
         const remote =
-          doc.querySelector(".modeline__sha")?.textContent?.replace(
-            /\s+/g,
-            "",
-          ) || "";
+          /** @type {HTMLElement | null} */ (
+            doc.querySelector("[data-build-sha]")
+          )?.dataset.buildSha || "";
         if (remote && localSha && remote !== localSha) {
           button.textContent = `reloading (${remote})`;
           setTimeout(() => location.reload(), 200);

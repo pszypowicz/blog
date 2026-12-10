@@ -1,11 +1,11 @@
 /*
- * Typography. System monospace for chrome + headings + code.
- * System humanist sans for body copy.
+ * Typography. System sans for headings and body copy.
+ * System monospace for chrome, metadata, and code.
  */
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--mono-stack);
-  font-weight: 700;
+  font-family: var(--sans-stack);
+  font-weight: 600;
   line-height: var(--lh-tight);
   letter-spacing: -0.01em;
   color: var(--ink);

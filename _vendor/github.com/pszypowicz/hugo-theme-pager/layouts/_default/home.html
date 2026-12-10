@@ -7,9 +7,6 @@
   {{- range $pages }}
   <li class="post-list__item">
     <article class="post-card">
-      {{- with .Params.categories }}
-      <p class="post-card__tag">{{ index . 0 }}</p>
-      {{- end }}
       <h2 class="post-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       {{- with .Description }}
       <p class="post-card__summary">{{ . }}</p>
@@ -18,8 +15,9 @@
       {{- end }}
       <p class="post-card__meta">
         <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006-01-02" }}</time>
-        <span class="post-card__sep">·</span>
+        <span class="post-card__sep" aria-hidden="true">·</span>
         <span>{{ .ReadingTime }} min read</span>
+        {{- partial "helper/category.html" (dict "page" . "block" "post-card") }}
       </p>
     </article>
   </li>

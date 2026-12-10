@@ -12,7 +12,6 @@ pre, .highlight {
   font-family: var(--mono-stack);
   font-size: 0.88rem;
   line-height: 1.55;
-  border-left: 3px solid var(--accent);
   padding: var(--space-2) var(--space-3);
   margin: var(--space-3) 0;
   overflow-x: auto;
