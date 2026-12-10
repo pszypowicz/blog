@@ -4,9 +4,9 @@ description = "About the author, the tools I made, and a disclaimer."
 menu        = "main"
 +++
 
-Hey, thanks for stopping by.
+Hey, thanks for stopping by. I am Przemek, and this is where I keep my engineering notes, mostly on performance, the command line, and how the web actually moves bytes.
 
-I work as a cloud engineer and architect. When I spot something broken, at work or at home, I find it hard to leave it alone until I have fixed it. Most posts here start that way, with a problem I ran into and kept digging at until I understood it.
+I work as a cloud engineer and architect. At work or at home, I find it hard to walk away from something broken until I understand it and can put it back together. Most posts here are notes from one of those repairs, which is also where the subtitle comes from. <i lang="ar-Latn">al-jabr</i> (<span lang="ar" dir="rtl">الجبر</span>) is the Arabic word that gave us "algebra", and it means the reunion of broken parts.
 
 Outside of work I spend a lot of time on home automation and on making my computer fit the way I work. Most of the tools below came out of that.
 
@@ -22,20 +22,30 @@ Outside of work I spend a lot of time on home automation and on making my comput
 
 ### Terminal tools
 
-- [pager](https://github.com/pszypowicz/pager) - macOS notifications that focus the right window on click and clear themselves, sent from a shell or a tmux hook. I wrote about it in [this post](/p/An-on-call-pager-for-claude-code-sessions-in-tmux/).
+- [pager](https://github.com/pszypowicz/pager) - macOS notifications that focus the right window on click and clear themselves, sent from a shell or a tmux hook. I wrote about it in [this post](/p/an-on-call-pager-for-claude-code-sessions-in-tmux/).
 - [afm-summarize](https://github.com/pszypowicz/afm-summarize) - summarizes stdin into one short sentence with Apple's on-device Foundation Models.
 - [optiprime](https://github.com/pszypowicz/optiprime) - a terminal UI that keeps a directory of Azure DevOps repositories in sync.
+
+### Claude Code
+
+- [claude-skills](https://github.com/pszypowicz/claude-skills) - a small plugin marketplace with the skills I use day to day, for Azure DevOps, Swift, Go and git worktrees.
 
 ### Home Assistant
 
 - [ampio-homeassistant](https://github.com/pszypowicz/ampio-homeassistant) - an integration for the Ampio smart home system.
 - [ampio-mqtt](https://github.com/pszypowicz/ampio-mqtt) - the async Python client that the integration uses to talk to Ampio over MQTT.
+- [siipet-homeassistant](https://github.com/pszypowicz/siipet-homeassistant) - an integration for SiiPet LitterLens litter box cameras.
 - [scene_state](https://github.com/pszypowicz/scene_state) - tracks whether a scene is active.
 - [state-card-feature](https://github.com/pszypowicz/state-card-feature) - shows the entity state inside a card.
 
+### My setup
+
+- [dotfiles](https://github.com/pszypowicz/dotfiles) - my macOS configuration, managed with GNU Stow. One bootstrap run installs the packages, links the configs and writes the macOS defaults.
+- [homebrew-tap](https://github.com/pszypowicz/homebrew-tap) - the Homebrew tap that installs most of the tools above, plus my own builds of Ghostty, tmux, AeroSpace and SketchyBar.
+
 ### This site
 
-- [hugo-theme-pager](https://github.com/pszypowicz/hugo-theme-pager) - the monospace theme that this blog uses. It fits the first page load into 14 KB.
+- [hugo-theme-pager](https://github.com/pszypowicz/hugo-theme-pager) - the monospace-first theme that this blog uses. It fits the first page load into 14 KB.
 
 ## Contact
 
