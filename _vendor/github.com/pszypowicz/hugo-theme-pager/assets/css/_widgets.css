@@ -76,9 +76,7 @@
 .widget--toc[open] .widget__summary .widget__title::after { content: " [-]"; }
 
 @media (min-width: 768px) {
-  /* Interpolated because LibSass cannot parse selector() conditions;
-     the string passes through to the emitted CSS verbatim. */
-  @supports #{"selector(::details-content)"} {
+  @supports selector(::details-content) {
     .widget--toc::details-content { content-visibility: visible; }
     .widget__summary { pointer-events: none; }
     .widget__summary .widget__title::after { content: none; }

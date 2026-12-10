@@ -1,1 +1,1 @@
-# github.com/pszypowicz/hugo-theme-pager v0.2.5
+# github.com/pszypowicz/hugo-theme-pager v0.3.0

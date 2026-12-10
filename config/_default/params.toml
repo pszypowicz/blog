@@ -1,6 +1,7 @@
 mainSections       = ["post"]
 description        = "Hitchhiking through raw bits"
 repoURL            = "https://github.com/pszypowicz/blog"
+aiAssistedNote     = "Drafted with AI from my notes, edited before publishing"
 
 [sidebar]
     subtitle = "Hitchhiking through raw bits"

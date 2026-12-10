@@ -7,14 +7,14 @@
  * block geometry (so the deferred swap can recolor but never reflow).
  *
  * Below-fold concerns (code block color, chroma highlight, print)
- * live in rest.scss and load deferred.
+ * live in rest.css and load deferred.
  */
 
-@import "tokens";
-@import "reset";
-@import "typography";
-@import "layout";
-@import "widgets";
-@import "article";
-@import "modeline";
-@import "code-layout";
+@import "./_tokens.css";
+@import "./_reset.css";
+@import "./_typography.css";
+@import "./_layout.css";
+@import "./_widgets.css";
+@import "./_article.css";
+@import "./_modeline.css";
+@import "./_code-layout.css";
