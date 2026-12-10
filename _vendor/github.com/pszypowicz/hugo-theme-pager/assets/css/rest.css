@@ -7,7 +7,7 @@
  * first paint cannot shift anything.
  */
 
-@import "tokens";       /* re-declared so deferred styles use the same palette in isolation */
-@import "code";
-@import "syntax";
-@import "print";
+@import "./_tokens.css";       /* re-declared so deferred styles use the same palette in isolation */
+@import "./_code.css";
+@import "./_syntax.css";
+@import "./_print.css";

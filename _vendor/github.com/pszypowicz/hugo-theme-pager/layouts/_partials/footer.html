@@ -1,7 +1,6 @@
 {{- /*
     Modeline footer - rendered like a vim status bar. Zero bytes of
-    decoration; the content itself is the design. The byte count shown
-    is the site's thesis statement.
+    decoration; the content itself is the design.
 */ -}}
 {{- $readTime := "" -}}
 {{- $words := "" -}}
@@ -12,8 +11,18 @@
   {{- $readTime = printf "%d min" .ReadingTime -}}
 {{- else if .IsHome -}}
   {{- $mode = "HOME" -}}
+{{- else if eq .Kind "term" -}}
+  {{- $mode = upper .Data.Singular -}}
+{{- else if in (slice "section" "taxonomy") .Kind -}}
+  {{- $mode = upper .Title -}}
 {{- else -}}
   {{- $mode = upper .Kind -}}
+{{- end -}}
+{{- $credit := true -}}
+{{- with .Site.Params.footer -}}
+  {{- if eq .credit false -}}
+    {{- $credit = false -}}
+  {{- end -}}
 {{- end -}}
 <footer class="modeline">
   <span class="modeline__mode">-- {{ $mode }} --</span>
@@ -27,8 +36,10 @@
   <span class="modeline__sep">·</span>
   <span class="modeline__read">{{ $readTime }}</span>
   {{- end }}
+  {{- if $credit }}
   <span class="modeline__sep">·</span>
   <span class="modeline__build">built with Hugo · theme <a href="https://github.com/pszypowicz/hugo-theme-pager">pager</a></span>
+  {{- end }}
   {{- with or (os.Getenv "CF_PAGES_COMMIT_SHA") (os.Getenv "COMMIT_SHA") }}
   {{- $sha := . -}}
   {{- $short := substr $sha 0 7 -}}

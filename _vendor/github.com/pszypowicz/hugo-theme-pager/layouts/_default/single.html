@@ -14,7 +14,7 @@
       <span>{{ .ReadingTime }} min read</span>
       {{- if .Params.ai_assisted }}
       <span class="post__sep">·</span>
-      <span class="post__ai" title="Drafted with AI from my notes, edited before publishing">ai-assisted</span>
+      <span class="post__ai"{{ with .Site.Params.aiAssistedNote }} title="{{ . }}"{{ end }}>ai-assisted</span>
       {{- end }}
     </p>
   </header>

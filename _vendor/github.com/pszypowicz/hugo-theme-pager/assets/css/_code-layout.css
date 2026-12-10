@@ -4,7 +4,7 @@
  * Every property that affects layout (font metrics, box, border
  * widths, overflow, scrollbar sizing) must live here: the deferred
  * stylesheet arrives after first paint, and a swap that moves layout
- * is a CLS violation (budget 0.01). _code.scss on the deferred path
+ * is a CLS violation (budget 0.01). _code.css on the deferred path
  * may only recolor these boxes.
  */
 

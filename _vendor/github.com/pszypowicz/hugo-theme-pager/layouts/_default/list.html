@@ -1,6 +1,8 @@
 {{ define "main" }}
 <header class="list__header">
-  <p class="list__kind">{{ humanize .Kind }}</p>
+  {{- if eq .Kind "term" }}
+  <p class="list__kind">{{ humanize .Data.Singular }}</p>
+  {{- end }}
   <h1 class="list__title">{{ .Title }}</h1>
   {{- with .Description }}
   <p class="list__description">{{ . }}</p>

@@ -9,7 +9,7 @@
 #   scripts/bench.sh            # full report
 #   scripts/bench.sh --quiet    # machine-readable: single JSON line
 #
-# Requires: hugo (extended), brotli, gzip, python3 (for the HTML linkscan).
+# Requires: hugo, brotli, gzip, python3 (for the HTML linkscan).
 
 set -euo pipefail
 

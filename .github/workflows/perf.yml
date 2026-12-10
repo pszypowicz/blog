@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HUGO_VERSION: '0.166.0'
+  HUGO_VERSION: '0.172.0'
 
 jobs:
   budget:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
         with:
           fetch-depth: 1
-      - name: Install Hugo extended
+      - name: Install Hugo
         uses: ./.github/actions/install-hugo
         with:
           version: ${{ env.HUGO_VERSION }}
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
         with:
           fetch-depth: 1
-      - name: Install Hugo extended
+      - name: Install Hugo
         uses: ./.github/actions/install-hugo
         with:
           version: ${{ env.HUGO_VERSION }}
