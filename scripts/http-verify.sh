@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 #
-# http-verify.sh - verify a deployed URL honors the CLAUDE.md protocol stack.
+# http-verify.sh - verify a deployed URL honors the protocol stack in
+# docs/PERFORMANCE.md.
 #
 # Checks (against whatever URL is passed, default: https://blog.szypowi.cz/):
 #   - TLS 1.3 is negotiated
 #   - HTTP/3 is advertised via Alt-Svc
 #   - HTTP/3 actually works when forced
 #   - Brotli compression is served when requested
-#   - Immutable cache headers are present on at least one hashed asset
+#   - HTML routes and the fingerprinted stylesheet carry exactly the
+#     Cache-Control from static/_headers
 #   - HTML revalidation returns 304 on a conditional GET with If-None-Match
 #
 # Uses homebrew curl (ngtcp2 + nghttp3 required for --http3).
@@ -21,7 +23,7 @@ if [[ ! -x "$CURL" ]]; then
     CURL=$(command -v curl)
 fi
 
-if ! "$CURL" --version | grep -q 'HTTP3\|ngtcp2\|nghttp3'; then
+if ! grep -q 'HTTP3\|ngtcp2\|nghttp3' <<<"$("$CURL" --version)"; then
     echo "WARN: curl at $CURL does not advertise HTTP/3 support; some checks will be skipped" >&2
     HAS_HTTP3=0
 else
@@ -45,7 +47,7 @@ fi
 
 # --- HTTP/2 baseline ---
 headers=$("$CURL" -sI "$URL")
-if echo "$headers" | grep -qi '^alt-svc:.*h3'; then
+if grep -qi '^alt-svc:.*h3' <<<"$headers"; then
     pass "Alt-Svc advertises HTTP/3"
 else
     fail "Alt-Svc does not advertise HTTP/3"
@@ -69,20 +71,36 @@ else
     fail "Brotli not served (content-encoding: '$enc')"
 fi
 
-# --- Find a hashed asset and check immutable cache ---
-home_html=$("$CURL" -s "$URL" || true)
-asset=$(echo "$home_html" | grep -oE '/[^" ]+\.(css|js|woff2)' | head -1 || true)
-if [[ -n "$asset" ]]; then
-    base=${URL%/}
-    asset_url="$base$asset"
-    cc=$("$CURL" -sI "$asset_url" | grep -i '^cache-control:' | tr -d '\r\n' || true)
-    if echo "$cc" | grep -qi 'immutable'; then
-        pass "Cache-Control immutable on hashed asset: $asset"
+# --- Cache-Control per route ---
+# Pages joins the values of every _headers rule that matches a path, so a
+# substring match would accept a merged, conflicting header. Compare the
+# whole value.
+HTML_CC='public, max-age=300, stale-while-revalidate=60'
+ASSET_CC='public, max-age=31536000, immutable'
+base=${URL%/}
+
+check_cc() {
+    local path=$1 want=$2 got
+    got=$("$CURL" -sI "$base$path" | awk -F': ' 'tolower($1)=="cache-control"{sub(/\r$/,"",$2); print $2; exit}' || true)
+    if [[ "$got" == "$want" ]]; then
+        pass "Cache-Control on $path: $got"
     else
-        fail "Asset '$asset' missing 'immutable' in cache-control: $cc"
+        fail "Cache-Control on $path: '${got:-none}' (want '$want')"
     fi
+}
+
+home_html=$("$CURL" -s "$URL" || true)
+post=$(echo "$home_html" | grep -oE 'href="?/p/[^" >]+/' | head -1 | sed -E 's/^href="?//' || true)
+for path in / /about/ /post/ /tags/ ${post:+"$post"}; do
+    check_cc "$path" "$HTML_CC"
+done
+[[ -n "$post" ]] || fail "No /p/ post link found in homepage HTML"
+
+asset=$(echo "$home_html" | grep -oE '/[^" ]+\.[0-9a-f]{64}\.css' | head -1 || true)
+if [[ -n "$asset" ]]; then
+    check_cc "$asset" "$ASSET_CC"
 else
-    fail "No hashed asset found in homepage HTML (looked for .css / .js / .woff2)"
+    fail "No fingerprinted stylesheet found in homepage HTML"
 fi
 
 # --- HTML revalidation (304 on If-None-Match or If-Modified-Since) ---

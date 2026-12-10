@@ -1,33 +1,45 @@
 # Cloudflare Pages edge config. Static files in static/ are copied verbatim
 # to public/, so this lands at the root of the deployed site.
 #
-# Cache strategy follows CLAUDE.md:
+# Cache strategy follows docs/PERFORMANCE.md:
+#   - Every route, HTML included: 5 minutes, then stale-while-revalidate
 #   - Hashed, content-addressable assets: 1 year, immutable
-#   - HTML: must-revalidate, ETag drives 304s
+#
+# Pages applies every rule whose pattern matches, in file order, and joins
+# repeated headers with a comma. Each narrower rule detaches the
+# Cache-Control that /* set before it sets its own value.
+#
+# No s-maxage: Cloudflare reads it as proxy-revalidate and then never serves
+# stale content, which disables stale-while-revalidate at the edge.
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+  Cache-Control: public, max-age=300, stale-while-revalidate=60
 
 /*.css
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.js
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.avif
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.webp
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.svg
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-/*.html
-  Cache-Control: public, s-maxage=300, stale-while-revalidate=60
-
-/
-  Cache-Control: public, s-maxage=300, stale-while-revalidate=60
+# The favicon has no content hash in its name, so it must revalidate.
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
