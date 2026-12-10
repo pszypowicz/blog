@@ -64,7 +64,9 @@ if [[ "$HAS_HTTP3" -eq 1 ]]; then
 fi
 
 # --- Brotli ---
-enc=$("$CURL" -sI -H 'Accept-Encoding: br' "$URL" | grep -i '^content-encoding:' | awk '{print tolower($2)}' | tr -d '\r\n')
+# Under pipefail a filter that exits non-zero on no match would abort the
+# script, so awk extracts the header and a missing one is reported as a FAIL.
+enc=$("$CURL" -sI -H 'Accept-Encoding: br' "$URL" | awk -F': ' 'tolower($1)=="content-encoding"{sub(/\r$/,"",$2); print tolower($2); exit}' || true)
 if [[ "$enc" == "br" ]]; then
     pass "Brotli served (content-encoding: br)"
 else
@@ -107,11 +109,12 @@ fi
 # CF Pages emits Last-Modified rather than ETag on cached HTML; browsers try
 # both header families, so the script does too.
 headers=$("$CURL" -sI "$URL")
-etag=$(echo "$headers" | awk -F': ' 'tolower($1)=="etag"{sub(/\r$/,"",$2); print $2; exit}' | tr -d '"')
+# Send the ETag back exactly as received, quotes and any W/ prefix included.
+etag=$(echo "$headers" | awk -F': ' 'tolower($1)=="etag"{sub(/\r$/,"",$2); print $2; exit}')
 lm=$(echo "$headers" | awk -F': ' 'tolower($1)=="last-modified"{sub(/\r$/,"",$2); print $2; exit}')
 
 if [[ -n "$etag" ]]; then
-    status=$("$CURL" -s -o /dev/null -w '%{http_code}' -H "If-None-Match: \"$etag\"" "$URL")
+    status=$("$CURL" -s -o /dev/null -w '%{http_code}' -H "If-None-Match: $etag" "$URL")
     label="ETag"
 elif [[ -n "$lm" ]]; then
     status=$("$CURL" -s -o /dev/null -w '%{http_code}' -H "If-Modified-Since: $lm" "$URL")
