@@ -8,7 +8,7 @@ Hey, thanks for stopping by. I am Przemek, and this is where I keep my engineeri
 
 I work as a cloud engineer and architect. At work or at home, I find it hard to walk away from something broken until I understand it and can put it back together. Most posts here are notes from one of those repairs, which is also where the subtitle comes from. <i lang="ar-Latn">al-jabr</i> (<span lang="ar" dir="rtl">الجبر</span>) is the Arabic word that gave us "algebra", and it means the reunion of broken parts.
 
-Outside of work I spend a lot of time on home automation and on making my computer fit the way I work. Most of the tools below came out of that.
+Outside of work, my hobbies are home automation, language learning, and travel. I enjoy home automation enough that I went and got certified by both [Ampio](https://ampio.com) and [KNX](https://www.knx.org). Most of the projects below came out of that and out of making my Mac fit the way I work.
 
 ## Things I made
 
@@ -52,7 +52,7 @@ Outside of work I spend a lot of time on home automation and on making my comput
 To contact me:
 
 - [GitHub](https://github.com/pszypowicz)
-- [LinkedIn](https://pl.linkedin.com/in/przemyslaw-szypowicz)
+- [LinkedIn](https://linkedin.com/in/przemyslaw-szypowicz)
 
 ## On AI-assisted posts
 
