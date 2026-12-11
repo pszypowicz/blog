@@ -8,7 +8,7 @@
 [[social]]
     identifier = "linkedin"
     name       = "LinkedIn"
-    url        = "https://linkedin.com/in/przemyslaw-szypowicz"
+    url        = "https://linkedin.com/in/pszypowicz"
     [social.params]
         icon = "brand-linkedin"
 

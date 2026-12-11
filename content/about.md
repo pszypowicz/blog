@@ -52,7 +52,7 @@ Outside of work, my hobbies are home automation, language learning, and travel. 
 To contact me:
 
 - [GitHub](https://github.com/pszypowicz)
-- [LinkedIn](https://linkedin.com/in/przemyslaw-szypowicz)
+- [LinkedIn](https://linkedin.com/in/pszypowicz)
 
 ## On AI-assisted posts
 
